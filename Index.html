@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click the Box Game</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    #game {
+      width: 400px;
+      height: 400px;
+      background: #222;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #fff;
+    }
+    #box {
+      width: 40px;
+      height: 40px;
+      background: red;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      cursor: pointer;
+    }
+    #score {
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div id="game">
+      <div id="box"></div>
+    </div>
+    <div id="score">Score: 0</div>
+  </div>
+
+  <script>
+    const box = document.getElementById("box");
+    const scoreEl = document.getElementById("score");
+    let score = 0;
+
+    box.addEventListener("click", () => {
+      score++;
+      scoreEl.textContent = "Score: " + score;
+
+      // move box randomly
+      const game = document.getElementById("game");
+      const maxX = game.clientWidth - box.clientWidth;
+      const maxY = game.clientHeight - box.clientHeight;
+
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+
+      box.style.left = x + "px";
+      box.style.top = y + "px";
+    });
+  </script>
+</body>
+</html>
